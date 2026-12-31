@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "buddydog",
+  "version": "${version}",
+  "name": "Друг-Пёс",
+  "description": "Пугливый и умный друг со скином собаки. Клавиша H открывает команды.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["ru.buddydog.BuddyMod"],
+    "client": ["ru.buddydog.client.BuddyClient"]
+  },
+  "depends": { "fabricloader": ">=0.15", "minecraft": "1.20.1", "java": ">=17", "fabric-api": "*" }
+}
