@@ -1,0 +1,21 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Build
+        run: |
+          if ls *.zip >/dev/null 2>&1; then unzip -oq '*.zip'; fi
+          cd "$(dirname "$(find . -name build.gradle | head -n 1)")"
+          chmod +x gradlew
+          ./gradlew build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buddydog-mod
+          path: '**/build/libs/*.jar'
